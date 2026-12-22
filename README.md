@@ -12,7 +12,7 @@ Background: [Why every 6x speculative decoding demo breaks in production](https:
 
 For Qwen4-35B-A3B-FP8 on one NVIDIA B300: **the model's own MTP head up to 128 users, and no speculation at 256.**
 
-![Throughput of each drafter against no speculation and against native MTP, at 1, 64, 128 and 256 users](results/qwen4-35b-a3b-b300/throughput.png)
+![Speedup over no speculation at 1, 64, 128 and 256 users, for native MTP and the average of three DFlash2 drafters](results/qwen4-35b-a3b-b300/speedup.png)
 
 Output tokens per second, and speedup over no speculation:
 
