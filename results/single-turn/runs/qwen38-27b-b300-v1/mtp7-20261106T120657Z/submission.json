@@ -1,0 +1,6 @@
+{
+ "name": "mtp7",
+ "family": "mtp",
+ "description": "native MTP head shipped in the target checkpoint, 7 draft tokens",
+ "speculative_config": {"method": "mtp", "num_speculative_tokens": 7}
+}

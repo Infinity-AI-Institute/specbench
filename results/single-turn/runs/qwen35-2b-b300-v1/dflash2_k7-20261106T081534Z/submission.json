@@ -1,0 +1,18 @@
+{
+ "name": "dflash2_k7",
+ "family": "dflash2",
+ "description": "community DFlash2 (rasyosef), block 8, speculators format",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 7
+ },
+ "drafter": {
+  "repo": "rasyosef/Qwen3.5-2B-DFlash2",
+  "revision": "c9aefeb3bccf819f3575521801d95b3ace87f8e7",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors",
+   "*.py"
+  ]
+ }
+}

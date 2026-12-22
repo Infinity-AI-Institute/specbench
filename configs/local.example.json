@@ -1,0 +1,7 @@
+{
+ "venv": "~/engine/.venv",
+ "hf_home": "/data/hf",
+ "data_dir": "/data/specbench",
+ "host_label": "b300-a",
+ "workloads": {}
+}

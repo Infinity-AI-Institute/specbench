@@ -1,0 +1,123 @@
+{
+ "id": "qwen4-35b-a3b-fp8-b300-mt-v2",
+ "protocol": "multiturn-v2",
+ "purpose": "launch run: Qwen4-35B-A3B-FP8 on 1x B300, multi-turn coding sessions, public drafters against native MTP and no speculation",
+ "target": {
+  "repo": "Qwen/Qwen4-35B-A3B-FP8",
+  "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e"
+ },
+ "engine": {
+  "vllm": "0.36.0rc1.dev433+g6ca168977",
+  "torch": "2.14.0+cu130"
+ },
+ "hardware": {
+  "tier": "official-b300",
+  "gpu_name_prefix": "NVIDIA B300",
+  "count": 1
+ },
+ "server": {
+  "max_model_len": 65536,
+  "max_num_seqs": 256,
+  "gpu_memory_utilization": 0.9,
+  "prefix_caching": true,
+  "language_model_only": true,
+  "tensor_parallel_size": 1,
+  "extra_args": [
+   "--engram-config",
+   "{\"cpu_offload\":false}",
+   "--enable-prompt-tokens-details",
+   "--enable-per-request-metrics"
+  ],
+  "speculative_extra_args": [
+   "--per-request-spec-decode-metrics",
+   "summary"
+  ],
+  "env": {
+   "VLLM_USE_RUST_FRONTEND": "1"
+  }
+ },
+ "arms": [
+  "none",
+  "mtp3",
+  "dflash2_radixark",
+  "dflash2_incoai",
+  "dflash2_redhatai"
+ ],
+ "verification": {
+  "rejection_sample_method": "standard",
+  "draft_sample_method": "greedy"
+ },
+ "family_settings": {
+  "dflash2": {
+   "speculative_config": {
+    "attention_backend": "FLASH_ATTN"
+   },
+   "hf_overrides": {
+    "aux_hidden_state": "hc_mix"
+   },
+   "why": "vLLM refuses these drafters unless the hidden-state source is named; their checkpoints do not name it. The attention backend is fixed so all three run the same draft kernels."
+  }
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 512
+ },
+ "workload": {
+  "sessions": {
+   "file": "sessions.jsonl",
+   "sha256": "4436130b7e5cd6722fd1ab34f2ce14aa90711b527277c2368519ffc13c0bcf2f",
+   "sessions": 1024,
+   "requests": 4088,
+   "requests_by_context_bucket": {
+    "1-4k": 709,
+    "4-8k": 1053,
+    "8-16k": 1187,
+    "16-32k": 1139
+   },
+   "source": "nebius/SWE-agent-trajectories@68195a1450865274106246d0d0296a1d6807b88e (sessions.py)"
+  }
+ },
+ "concurrency": [
+  1,
+  64,
+  128,
+  256
+ ],
+ "cells": {
+  "1": {
+   "sessions": 24
+  },
+  "64": {
+   "sessions": 256
+  },
+  "128": {
+   "sessions": 512
+  },
+  "256": {
+   "sessions": 768
+  }
+ },
+ "open_loop": {
+  "rate": 8.0,
+  "requests": 1000,
+  "live_sessions": 96,
+  "seed": 0,
+  "rate_basis": "8 requests per second is below the 8.3 per second that the slowest pilot arm (dflash2_radixark) completed at 256 users with its KV pool exhausted, so every arm can keep up even in its worst state"
+ },
+ "parity": {
+  "per_bucket": 16,
+  "max_tokens": 256,
+  "batch_conc": 8,
+  "score_positions": 16
+ },
+ "headline": {
+  "kind": "sessions",
+  "score": "whole-cell output tok/s at each concurrency, against no speculation and against native MTP"
+ },
+ "noise": {
+  "repeats_official": 2,
+  "cell_noise_floor": 0.04
+ }
+}

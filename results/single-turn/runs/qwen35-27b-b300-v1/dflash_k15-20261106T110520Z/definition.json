@@ -1,0 +1,70 @@
+{
+ "id": "qwen35-27b-b300-v1",
+ "purpose": "Qwen3.5 family on 1x B300: Qwen3.5-27B",
+ "series": "Qwen3.5",
+ "target": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654"
+ },
+ "engine": {
+  "vllm": "0.33.0rc1.dev751+gb43366fa4",
+  "torch": "2.14.0+cu132",
+  "plugin": "sar_vllm (step timing only; engine/sar_vllm)"
+ },
+ "hardware": {
+  "tier": "official-b300",
+  "gpu_name_prefix": "NVIDIA B300",
+  "count": 1
+ },
+ "server": {
+  "max_model_len": 8192,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.6,
+  "prefix_caching": false,
+  "language_model_only": true,
+  "tensor_parallel_size": 1
+ },
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 1024
+ },
+ "workload": {
+  "agentic": {
+   "file": "agentic.jsonl",
+   "sha256": "15ee1bc3e9d96447d04854bba2ffc1c2de7cf5e90a1086eea2e29281f0441aba",
+   "n": 554,
+   "min_req": 384,
+   "req_per_conc": 4,
+   "source": "nebius/SWE-agent-trajectories@68195a1450865274106246d0d0296a1d6807b88e (workload.py)"
+  }
+ },
+ "concurrency": [
+  1,
+  4,
+  16,
+  64,
+  128
+ ],
+ "headline": {
+  "kind": "agentic",
+  "score": "geometric mean over concurrency of output tok/s / none tok/s"
+ },
+ "lossless": {
+  "kind": "agentic",
+  "n": 32,
+  "max_tokens": 256,
+  "floor_conc": 8,
+  "tolerance": 0.1
+ },
+ "state_check": {
+  "kind": "agentic",
+  "conc": 16,
+  "max_gain": 0.06
+ },
+ "noise": {
+  "repeats_official": 2,
+  "cell_noise_floor": 0.04
+ }
+}

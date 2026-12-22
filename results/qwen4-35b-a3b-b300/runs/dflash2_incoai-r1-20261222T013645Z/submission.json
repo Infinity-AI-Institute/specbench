@@ -1,0 +1,19 @@
+{
+ "name": "dflash2_incoai",
+ "family": "dflash2",
+ "description": "DFlash2 drafter with 7 draft tokens. RadixArk's drafter fine-tuned on long contexts. Its model card serves it in SGLang with block verification; here it runs with the settings shared by every arm.",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 7
+ },
+ "drafter": {
+  "repo": "incoai/Qwen4-35B-A3B-DFlash2",
+  "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors"
+  ]
+ },
+ "code": null,
+ "training": null
+}

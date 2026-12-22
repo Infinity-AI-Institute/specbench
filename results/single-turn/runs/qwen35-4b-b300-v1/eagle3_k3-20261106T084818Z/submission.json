@@ -1,0 +1,18 @@
+{
+ "name": "eagle3_k3",
+ "family": "eagle3",
+ "description": "community EAGLE-3 (yuyijiong)",
+ "speculative_config": {
+  "method": "eagle3",
+  "num_speculative_tokens": 3
+ },
+ "drafter": {
+  "repo": "yuyijiong/Qwen3.5-4B-Eagle3",
+  "revision": "f33c6e5e4fbfff68e8374a7eafebfd420fb37109",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors",
+   "*.py"
+  ]
+ }
+}

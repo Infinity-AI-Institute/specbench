@@ -1,0 +1,29 @@
+{
+ "source": "nebius/SWE-agent-trajectories@68195a1450865274106246d0d0296a1d6807b88e",
+ "split": "crc32(repo) % 10 == 0, one session per trajectory, at most 2 per instance_id",
+ "seed": 0,
+ "max_prompt_tokens": 32000,
+ "max_repeated_message_frac": 0.2,
+ "files": {
+  "sessions.jsonl": {
+   "sessions": 1024,
+   "requests": 4088,
+   "instances": 554,
+   "repos": 110,
+   "requests_by_context_bucket": {
+    "1-4k": 709,
+    "4-8k": 1053,
+    "8-16k": 1187,
+    "16-32k": 1139
+   },
+   "sha256": "4436130b7e5cd6722fd1ab34f2ce14aa90711b527277c2368519ffc13c0bcf2f",
+   "prompt_tokens_min_p10_p50_p90_max": [
+    1928,
+    3037,
+    9035,
+    23202,
+    31604
+   ]
+  }
+ }
+}

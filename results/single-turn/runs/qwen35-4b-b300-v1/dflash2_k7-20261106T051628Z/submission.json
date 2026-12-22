@@ -1,0 +1,18 @@
+{
+ "name": "dflash2_k7",
+ "family": "dflash2",
+ "description": "vllm-project DFlash2, block 16, speculators format",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 7
+ },
+ "drafter": {
+  "repo": "vllm-project/Qwen3.5-4B-DFlash2",
+  "revision": "50d7919bb821601f23301bc72d2c34f4046a055d",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors",
+   "*.py"
+  ]
+ }
+}

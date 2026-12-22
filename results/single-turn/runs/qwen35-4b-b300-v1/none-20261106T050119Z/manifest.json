@@ -1,0 +1,153 @@
+{
+ "specbench": "v1",
+ "status": "ok",
+ "partial": false,
+ "run": "none-20261106T050119Z",
+ "definition": {
+  "id": "qwen35-4b-b300-v1",
+  "sha256": "37318fb177d51729b30ffbdf0d04723846c7e04d4b7002a4afa8e688d91251ec"
+ },
+ "submission": {
+  "name": "none",
+  "family": "none",
+  "sha256": "e7b1917e361ba8e4121a3497b441d1f9f48b7c1bde426a8d6838b736a68b5cba",
+  "effective_speculative_config": null,
+  "training": null
+ },
+ "engine": {
+  "vllm": "0.33.0rc1.dev751+gb43366fa4",
+  "torch": "2.14.0+cu132"
+ },
+ "runner": {
+  "run.py": "7055a8dfe986ad7cea07c4d7eb8f6ca205e362cb09e987b7149683080d7c1899",
+  "rules.py": "03cae0f6040434d2b2c25e4b20b0b066087b2ac44c376bd97870f7a967f4e454",
+  "bench.py": "fca5e0757fd9fb73606bb64d193b45feb2b7f0097b53648eb36f9adb2262ddce",
+  "steptime.py": "8a33ac8fe94f65cfcbb34b19b246add6a13dfd2263a6b9c1e56a666fee1db623",
+  "transforms.py": "70871d67359263b130b0e5b96580874f0d80faa11b884588c4d50aa6955526d4"
+ },
+ "hardware": {
+  "gpus": [
+   "NVIDIA B300 SXM6 AC, 580.178.04, 275040 MiB"
+  ],
+  "compute_pids": [],
+  "cuda": "CUDA Version: 13.0",
+  "host_label": "b300-1x",
+  "tier": "official-b300"
+ },
+ "server_args": [
+  "vllm",
+  "serve",
+  "Qwen/Qwen3.5-4B",
+  "--revision",
+  "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "--served-model-name",
+  "qwen",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8123",
+  "--max-model-len",
+  "8192",
+  "--max-num-seqs",
+  "128",
+  "--gpu-memory-utilization",
+  "0.6",
+  "--disable-prefix-caching",
+  "--tensor-parallel-size",
+  "1",
+  "--language-model-only"
+ ],
+ "target": {
+  "repo": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "files": [
+   {
+    "path": "chat_template.jinja",
+    "bytes": 7756,
+    "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   {
+    "path": "config.json",
+    "bytes": 3161,
+    "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+   },
+   {
+    "path": "merges.txt",
+    "bytes": 3353259,
+    "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+   },
+   {
+    "path": "model.safetensors-00001-of-00002.safetensors",
+    "bytes": 5329398688,
+    "lfs_oid": "ee0b877989c3a7033c9cc3fd0d7d35a18a20933e638d633c9574a68f2a3e9662"
+   },
+   {
+    "path": "model.safetensors-00002-of-00002.safetensors",
+    "bytes": 3990429408,
+    "lfs_oid": "459e5ad6a11910cf98f0111cab7044f22e9d6bb9e7e62a18c5185af008ed4249"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "bytes": 76196,
+    "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+   },
+   {
+    "path": "preprocessor_config.json",
+    "bytes": 390,
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+   },
+   {
+    "path": "tokenizer.json",
+    "bytes": 12807982,
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+   },
+   {
+    "path": "tokenizer_config.json",
+    "bytes": 16710,
+    "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+   },
+   {
+    "path": "video_preprocessor_config.json",
+    "bytes": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+   },
+   {
+    "path": "vocab.json",
+    "bytes": 6722759,
+    "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  ]
+ },
+ "drafter": {
+  "files": [],
+  "params": null,
+  "params_note": null
+ },
+ "lossless": {
+  "n": 32,
+  "max_tokens": 256,
+  "token_ids": true,
+  "role": "reference",
+  "floor": {
+   "n": 32,
+   "prefix_frac_mean": 0.7937847962145824,
+   "exact_frac": 0.65625
+  },
+  "verdict": "REFERENCE"
+ },
+ "state_check": {
+  "kind": "agentic",
+  "conc": 16,
+  "first_tok_s": 2436.7773326317542,
+  "repeat_tok_s": 2438.6977585715313,
+  "gain": 0.0007881007074630464,
+  "max_gain": 0.06,
+  "accept_first": null,
+  "accept_repeat": null,
+  "verdict": "REFERENCE"
+ },
+ "rows": 5,
+ "boot_s": 55.016677141189575,
+ "wall_s": 398.770343542099,
+ "started": "2026-11-06T05:01:18Z"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "eagle3_k3",
+ "family": "eagle3",
+ "description": "community EAGLE-3 (VirVen), compressed/ with its identity d2t map dropped (transform drop_identity_d2t)",
+ "speculative_config": {
+  "method": "eagle3",
+  "num_speculative_tokens": 3
+ },
+ "drafter": {
+  "repo": "VirVen/Qwen3.5-27B-EAGLE3-v2",
+  "revision": "e91a7235f077a49027105130f587c0bab4ab5b2d",
+  "allow_patterns": [
+   "compressed/*.json",
+   "compressed/*.safetensors"
+  ],
+  "subdir": "compressed",
+  "transform": "drop_identity_d2t"
+ }
+}

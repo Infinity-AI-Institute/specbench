@@ -1,0 +1,19 @@
+{
+ "name": "dflash2_radixark",
+ "family": "dflash2",
+ "description": "DFlash2 drafter with 7 draft tokens. Its model card serves it in SGLang with block verification; here it runs with the settings shared by every arm.",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 7
+ },
+ "drafter": {
+  "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+  "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors"
+  ]
+ },
+ "code": null,
+ "training": null
+}

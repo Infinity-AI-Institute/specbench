@@ -1,0 +1,18 @@
+{
+ "name": "dflash_k15",
+ "family": "dflash",
+ "description": "z-lab DFlash, block 16, full block",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 15
+ },
+ "drafter": {
+  "repo": "z-lab/Qwen3.5-9B-DFlash",
+  "revision": "5fc3b3d474760f18c516db87d84c37edbfd3ede6",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors",
+   "*.py"
+  ]
+ }
+}

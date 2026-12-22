@@ -1,0 +1,6 @@
+{
+ "name": "none",
+ "family": "none",
+ "description": "no speculation: the baseline and the lossless reference",
+ "speculative_config": null
+}

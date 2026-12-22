@@ -1,0 +1,6 @@
+SpecBench
+Copyright 2026 Infinity Inc.
+
+The sessions in workloads/, and the prompts and history quoted from them in results/, are adapted from
+nebius/SWE-agent-trajectories (https://huggingface.co/datasets/nebius/SWE-agent-trajectories), licensed under
+CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Sessions were selected, filtered and cut into turns.

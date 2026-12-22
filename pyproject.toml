@@ -1,0 +1,26 @@
+[project]
+name = "specbench"
+version = "0.1.0"
+description = "SpecBench: speculative decoding measured on multi-turn agent traffic"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = ["matplotlib>=3.8"]
+
+[project.optional-dependencies]
+# the GPU box runs specbench from the engine's own venv (vLLM, torch); these are what the runner adds on top
+run = ["aiohttp>=3.9", "huggingface_hub>=0.30", "pandas>=2.0", "pyarrow>=15", "transformers>=4.50"]
+test = ["pytest>=8", "aiohttp>=3.9"]
+
+[project.scripts]
+specbench = "specbench.cli:main"
+
+# drafter step timing inside the vLLM server: `uv pip install --python <engine venv>/bin/python -e .` on the GPU box
+[project.entry-points."vllm.general_plugins"]
+specbench_steptime = "specbench.steptime:register"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["specbench"]

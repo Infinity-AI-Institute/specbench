@@ -1,0 +1,12 @@
+{
+ "name": "mtp3",
+ "family": "mtp",
+ "description": "The model's own MTP head with 3 draft tokens: the strongest shipping baseline.",
+ "speculative_config": {
+  "method": "mtp",
+  "num_speculative_tokens": 3
+ },
+ "drafter": null,
+ "code": null,
+ "training": null
+}

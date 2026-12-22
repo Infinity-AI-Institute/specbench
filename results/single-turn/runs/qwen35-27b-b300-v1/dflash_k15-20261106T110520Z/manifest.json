@@ -1,0 +1,244 @@
+{
+ "specbench": "v1",
+ "status": "ok",
+ "partial": false,
+ "run": "dflash_k15-20261106T110520Z",
+ "definition": {
+  "id": "qwen35-27b-b300-v1",
+  "sha256": "37408d154fd865d03463c6fcd2f3d824538d0a9055b8618ca860a4a6864927b5"
+ },
+ "submission": {
+  "name": "dflash_k15",
+  "family": "dflash",
+  "sha256": "53e72a47e41ae70503bd48727ba8c66cb99d3d8bbfc8eabc0194ecbad2260e88",
+  "effective_speculative_config": {
+   "method": "dflash",
+   "num_speculative_tokens": 15,
+   "model": "hf://z-lab/Qwen3.5-27B-DFlash@25ee0025ff950496a634e100b75c2db4515e9824"
+  },
+  "training": null
+ },
+ "engine": {
+  "vllm": "0.33.0rc1.dev751+gb43366fa4",
+  "torch": "2.14.0+cu132"
+ },
+ "runner": {
+  "run.py": "7055a8dfe986ad7cea07c4d7eb8f6ca205e362cb09e987b7149683080d7c1899",
+  "rules.py": "03cae0f6040434d2b2c25e4b20b0b066087b2ac44c376bd97870f7a967f4e454",
+  "bench.py": "fca5e0757fd9fb73606bb64d193b45feb2b7f0097b53648eb36f9adb2262ddce",
+  "steptime.py": "8a33ac8fe94f65cfcbb34b19b246add6a13dfd2263a6b9c1e56a666fee1db623",
+  "transforms.py": "70871d67359263b130b0e5b96580874f0d80faa11b884588c4d50aa6955526d4"
+ },
+ "hardware": {
+  "gpus": [
+   "NVIDIA B300 SXM6 AC, 580.178.04, 275040 MiB"
+  ],
+  "compute_pids": [],
+  "cuda": "CUDA Version: 13.0",
+  "host_label": "b300-1x",
+  "tier": "official-b300"
+ },
+ "server_args": [
+  "vllm",
+  "serve",
+  "Qwen/Qwen3.5-27B",
+  "--revision",
+  "fc05daec18b0a78c049392ed2e771dde82bdf654",
+  "--served-model-name",
+  "qwen",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8123",
+  "--max-model-len",
+  "8192",
+  "--max-num-seqs",
+  "128",
+  "--gpu-memory-utilization",
+  "0.6",
+  "--disable-prefix-caching",
+  "--tensor-parallel-size",
+  "1",
+  "--language-model-only",
+  "--speculative-config",
+  "{\"method\": \"dflash\", \"num_speculative_tokens\": 15, \"model\": \"hf://z-lab/Qwen3.5-27B-DFlash@25ee0025ff950496a634e100b75c2db4515e9824\"}"
+ ],
+ "target": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+  "files": [
+   {
+    "path": ".gitattributes",
+    "bytes": 1570,
+    "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+   },
+   {
+    "path": "LICENSE",
+    "bytes": 11343,
+    "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+   },
+   {
+    "path": "README.md",
+    "bytes": 92417,
+    "sha256": "8c6303cd5e89dc378d11fb4b70a0ff9c3cccb55a031133c69d9cbde9481f1a8c"
+   },
+   {
+    "path": "chat_template.jinja",
+    "bytes": 7756,
+    "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   {
+    "path": "config.json",
+    "bytes": 4134,
+    "sha256": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c"
+   },
+   {
+    "path": "generation_config.json",
+    "bytes": 244,
+    "sha256": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd"
+   },
+   {
+    "path": "merges.txt",
+    "bytes": 3353259,
+    "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+   },
+   {
+    "path": "model.safetensors-00001-of-00011.safetensors",
+    "bytes": 5263851872,
+    "lfs_oid": "a5faa4129566cadeed428774a5df981205d49d73c260e9d77d660e5c17237889"
+   },
+   {
+    "path": "model.safetensors-00002-of-00011.safetensors",
+    "bytes": 5347741440,
+    "lfs_oid": "29682c10b919a8ebc9770b72cb869b9335a8d0c88a9b250f85fc368154872661"
+   },
+   {
+    "path": "model.safetensors-00003-of-00011.safetensors",
+    "bytes": 5347741504,
+    "lfs_oid": "0155a4f9d3cfaa624dce469fd185f585e1f5f8622e087fbe804a9758cc4fabd0"
+   },
+   {
+    "path": "model.safetensors-00004-of-00011.safetensors",
+    "bytes": 5347741504,
+    "lfs_oid": "b9f052ab0377a466960991506a58a62340501959a58fe497ce8462b6d30a4b75"
+   },
+   {
+    "path": "model.safetensors-00005-of-00011.safetensors",
+    "bytes": 5347741504,
+    "lfs_oid": "8de595a922abede0bbf9a292e882812da2bf61c7131366bec1f643ed3536f5b7"
+   },
+   {
+    "path": "model.safetensors-00006-of-00011.safetensors",
+    "bytes": 5347741504,
+    "lfs_oid": "3e9f075c9f18af06d44200a3de2a667e91cdd64c3de85def737d456e76c37b8d"
+   },
+   {
+    "path": "model.safetensors-00007-of-00011.safetensors",
+    "bytes": 5347741496,
+    "lfs_oid": "7503d7f96a589736061690934c590acd67ca348603ed92ab40d5d3a45b7f4b5e"
+   },
+   {
+    "path": "model.safetensors-00008-of-00011.safetensors",
+    "bytes": 5368714128,
+    "lfs_oid": "eac5fe0bd0d3e6e51173d6421d072f709865d4fc11504e9a2c9ad50207d7656c"
+   },
+   {
+    "path": "model.safetensors-00009-of-00011.safetensors",
+    "bytes": 5347745520,
+    "lfs_oid": "13db85af3dbe83ae718e554c1a55a8e2c11ae0d74962a4909c0026359c7f0450"
+   },
+   {
+    "path": "model.safetensors-00010-of-00011.safetensors",
+    "bytes": 5347749200,
+    "lfs_oid": "5bf3e309815bcad7a9cac2fbfa9e471079d8733716de76692d7183cd88c44e38"
+   },
+   {
+    "path": "model.safetensors-00011-of-00011.safetensors",
+    "bytes": 2148512760,
+    "lfs_oid": "7ac20b3a4d5bd839d124db8e9fdf4905c8b052e83ba11abf75c49197bc0d6986"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "bytes": 126601,
+    "sha256": "b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6"
+   },
+   {
+    "path": "preprocessor_config.json",
+    "bytes": 390,
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+   },
+   {
+    "path": "tokenizer.json",
+    "bytes": 12807982,
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+   },
+   {
+    "path": "tokenizer_config.json",
+    "bytes": 16710,
+    "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+   },
+   {
+    "path": "video_preprocessor_config.json",
+    "bytes": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+   },
+   {
+    "path": "vocab.json",
+    "bytes": 6722759,
+    "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  ]
+ },
+ "drafter": {
+  "files": [
+   {
+    "path": "config.json",
+    "bytes": 1224,
+    "sha256": "4ddb400eef4c5bb724d60410d04b84d17a84769c5bbef61391fbf6413e5139e3"
+   },
+   {
+    "path": "model.safetensors",
+    "bytes": 4257372459,
+    "sha256": "d8aa8e4043c0af29067a89c1f2cd8e01f9a7b70d6c794a070362bd8347071055"
+   }
+  ],
+  "params": 2128682496,
+  "params_note": "all tensors in the drafter checkpoint (tied embedding / lm_head shared with the target are not in it unless the checkpoint carries them)"
+ },
+ "lossless": {
+  "n": 32,
+  "max_tokens": 256,
+  "token_ids": true,
+  "role": "candidate",
+  "reference": "none-20261106T094045Z",
+  "vs_reference": {
+   "n": 32,
+   "prefix_frac_mean": 0.8185727083089166,
+   "exact_frac": 0.6875
+  },
+  "floor": {
+   "n": 32,
+   "prefix_frac_mean": 0.8561208904218417,
+   "exact_frac": 0.71875
+  },
+  "rule": "prefix_frac_mean >= floor - 0.1",
+  "verdict": "PASS"
+ },
+ "state_check": {
+  "kind": "agentic",
+  "conc": 16,
+  "first_tok_s": 670.0696993724961,
+  "repeat_tok_s": 665.1324676653068,
+  "gain": -0.007368236038449272,
+  "max_gain": 0.06,
+  "accept_first": 4.785816391359593,
+  "accept_repeat": 4.790637610976594,
+  "reference_gain": 0.03636603642197356,
+  "rule": "gain <= max(reference gain, 0) + max_gain",
+  "verdict": "PASS"
+ },
+ "rows": 5,
+ "boot_s": 50.01612877845764,
+ "wall_s": 841.1560263633728,
+ "started": "2026-11-06T11:05:17Z"
+}

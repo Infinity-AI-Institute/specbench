@@ -1,0 +1,271 @@
+{
+ "specbench": "v1",
+ "status": "ok",
+ "partial": false,
+ "run": "mtp3-20261105T221316Z",
+ "definition": {
+  "id": "qwen38-27b-b300-v1",
+  "sha256": "747b8617015d97774217c5bed1d8534515d5a493d14bd44d802c17185313f69d"
+ },
+ "submission": {
+  "name": "mtp3",
+  "family": "mtp",
+  "sha256": "61c0380ce57e6e144410773e746cc068dd2d22ba95aba50ade261136eeb7005d",
+  "effective_speculative_config": {
+   "method": "mtp",
+   "num_speculative_tokens": 3
+  },
+  "training": null
+ },
+ "engine": {
+  "vllm": "0.33.0rc1.dev751+gb43366fa4",
+  "torch": "2.14.0+cu132"
+ },
+ "runner": {
+  "run.py": "b9774d69885f9fcf72a943159f9c0e1b03ff6368de58eaea4b7b1402d2ba9734",
+  "rules.py": "9696651f92ad8b32f2f971f99f466283a79be787d1dddf91756b07174f54435e",
+  "bench.py": "fca5e0757fd9fb73606bb64d193b45feb2b7f0097b53648eb36f9adb2262ddce",
+  "steptime.py": "8a33ac8fe94f65cfcbb34b19b246add6a13dfd2263a6b9c1e56a666fee1db623"
+ },
+ "hardware": {
+  "gpus": [
+   "NVIDIA B300 SXM6 AC, 580.178.04, 275040 MiB"
+  ],
+  "compute_pids": [],
+  "cuda": "CUDA Version: 13.0",
+  "host_label": "b300-1x",
+  "tier": "official-b300"
+ },
+ "server_args": [
+  "vllm",
+  "serve",
+  "Qwen/Qwen3.8-27B",
+  "--revision",
+  "8c0b3d30f3ae96f5c7f774de704bf0ada83e422a",
+  "--served-model-name",
+  "qwen",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8123",
+  "--max-model-len",
+  "8192",
+  "--max-num-seqs",
+  "128",
+  "--gpu-memory-utilization",
+  "0.6",
+  "--disable-prefix-caching",
+  "--tensor-parallel-size",
+  "1",
+  "--language-model-only",
+  "--speculative-config",
+  "{\"method\": \"mtp\", \"num_speculative_tokens\": 3}"
+ ],
+ "target": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "8c0b3d30f3ae96f5c7f774de704bf0ada83e422a",
+  "files": [
+   {
+    "path": ".gitattributes",
+    "bytes": 1570,
+    "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+   },
+   {
+    "path": "LICENSE",
+    "bytes": 11544,
+    "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+   },
+   {
+    "path": "README.md",
+    "bytes": 65056,
+    "sha256": "7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821"
+   },
+   {
+    "path": "chat_template.jinja",
+    "bytes": 8952,
+    "sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+   },
+   {
+    "path": "config.json",
+    "bytes": 4312,
+    "sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+   },
+   {
+    "path": "crc32.txt",
+    "bytes": 238,
+    "sha256": "b42dd291f5f98b05807e458f5b47849969a9b3326acbf0c97d28b05826740b83"
+   },
+   {
+    "path": "generation_config.json",
+    "bytes": 202,
+    "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+   },
+   {
+    "path": "merges.txt",
+    "bytes": 3353259,
+    "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+   },
+   {
+    "path": "model-00001-of-00018.safetensors",
+    "bytes": 3966730552,
+    "lfs_oid": "6026d6bb4baa574f54205e2894816127bcf444bb4f727aa76a4fd3c90e810140"
+   },
+   {
+    "path": "model-00002-of-00018.safetensors",
+    "bytes": 3043080328,
+    "lfs_oid": "9c56e976ca79eb9ff5c91e64f51cdefb5f6b2651c96d8569df49033f79642d78"
+   },
+   {
+    "path": "model-00003-of-00018.safetensors",
+    "bytes": 2542796952,
+    "lfs_oid": "25dbcd3a3e6ffa886f2113a11f2960806a7cb16029232bd7fa29b8ef56f47dba"
+   },
+   {
+    "path": "model-00004-of-00018.safetensors",
+    "bytes": 3988973152,
+    "lfs_oid": "66a8888c9a4bad0b8e450c82effb3f79d57ba20f1d85cc9108175e94ac140de8"
+   },
+   {
+    "path": "model-00005-of-00018.safetensors",
+    "bytes": 2099339864,
+    "lfs_oid": "4591cd5a10b4eb6243ed33bb9b266314305b61a25b9414e8be1b96cf5361f7f9"
+   },
+   {
+    "path": "model-00006-of-00018.safetensors",
+    "bytes": 3979553696,
+    "lfs_oid": "ea6d40067bf102178c2e666278354066fe975f039278ee54e3db90de012bbe34"
+   },
+   {
+    "path": "model-00007-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "a246b410f148cf8c56d5d34b8c7bb5b3e559d47c25663347e15c7ab580408a36"
+   },
+   {
+    "path": "model-00008-of-00018.safetensors",
+    "bytes": 3979553696,
+    "lfs_oid": "32f7508f3f22f0f9aa5ddd5fd842df5cfd06f517d5b3bfb05a97e55ec8e12370"
+   },
+   {
+    "path": "model-00009-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "a5839f6a8e20769a67bd7275109cf7634935aa33d1e412384f1868b5f3480fa2"
+   },
+   {
+    "path": "model-00010-of-00018.safetensors",
+    "bytes": 3979553696,
+    "lfs_oid": "ae49938ccc855ea88d41d91824d57f6f88890629c070c85498e3f1a927d46d19"
+   },
+   {
+    "path": "model-00011-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "57e280b907e917b6bd5dcc21e8033095d6dbb6ca582f77041997994584f18092"
+   },
+   {
+    "path": "model-00012-of-00018.safetensors",
+    "bytes": 3979553696,
+    "lfs_oid": "a72c94c82909dc5cfd14b8df1493a73fe4ffd4cbadb0bb8380584e12214b09a4"
+   },
+   {
+    "path": "model-00013-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "f165c39bec94c28be80ddfe9232a096396b7ab27e6c05d21be20ad52d8494d2a"
+   },
+   {
+    "path": "model-00014-of-00018.safetensors",
+    "bytes": 3979553696,
+    "lfs_oid": "5af32c2cee1783cd9cddfdec9cec66bd27ee3d82bd47276a39739d355c9c716c"
+   },
+   {
+    "path": "model-00015-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "5018c69ce6ae1996c2d72a22ab4d0100d7724ea8f408489434b00a6f72456f8d"
+   },
+   {
+    "path": "model-00016-of-00018.safetensors",
+    "bytes": 3979564040,
+    "lfs_oid": "a388a1515e4e5ed6868514ad34b893a0894d3ce30c0537ffdedd830e3ae293e4"
+   },
+   {
+    "path": "model-00017-of-00018.safetensors",
+    "bytes": 2108759344,
+    "lfs_oid": "061688bf6eceb81886ee32a5c4a8ad96757bd158ca40865c71fe29eb453ee6ac"
+   },
+   {
+    "path": "model-00018-of-00018.safetensors",
+    "bytes": 3392197344,
+    "lfs_oid": "292e3e23b96b24c89622eef7ddc1e89b2bcd76765e6cf97c4f43316d2d02a43c"
+   },
+   {
+    "path": "model.safetensors.index.json",
+    "bytes": 112216,
+    "sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df"
+   },
+   {
+    "path": "preprocessor_config.json",
+    "bytes": 390,
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+   },
+   {
+    "path": "tokenizer.json",
+    "bytes": 12809320,
+    "sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+   },
+   {
+    "path": "tokenizer_config.json",
+    "bytes": 17928,
+    "sha256": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27"
+   },
+   {
+    "path": "video_preprocessor_config.json",
+    "bytes": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+   },
+   {
+    "path": "vocab.json",
+    "bytes": 6722759,
+    "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  ]
+ },
+ "drafter": {
+  "files": [],
+  "params": 424699392,
+  "params_note": "target tensors named mtp.* (the native MTP block; it reuses the target's embedding and lm_head, which are not counted)"
+ },
+ "lossless": {
+  "n": 32,
+  "max_tokens": 256,
+  "token_ids": true,
+  "role": "candidate",
+  "reference": "none-20261105T214904Z",
+  "vs_reference": {
+   "n": 32,
+   "prefix_frac_mean": 0.8565774211538225,
+   "exact_frac": 0.75
+  },
+  "floor": {
+   "n": 32,
+   "prefix_frac_mean": 0.9007410244232309,
+   "exact_frac": 0.78125
+  },
+  "rule": "prefix_frac_mean >= floor - 0.1",
+  "verdict": "PASS"
+ },
+ "state_check": {
+  "kind": "agentic",
+  "conc": 16,
+  "first_tok_s": 703.5547874370164,
+  "repeat_tok_s": 686.7334743284474,
+  "gain": -0.02390903083731044,
+  "max_gain": 0.06,
+  "accept_first": 3.2765668346260544,
+  "accept_repeat": 3.291776883266245,
+  "reference_gain": 0.005050527823269091,
+  "rule": "gain <= max(reference gain, 0) + max_gain",
+  "verdict": "PASS"
+ },
+ "rows": 5,
+ "boot_s": 45.00505304336548,
+ "wall_s": 828.6089761257172,
+ "started": "2026-11-05T22:13:16Z"
+}

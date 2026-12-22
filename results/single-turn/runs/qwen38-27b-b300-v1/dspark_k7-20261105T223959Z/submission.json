@@ -1,0 +1,8 @@
+{
+ "name": "dspark_k7",
+ "family": "dspark",
+ "description": "RedHatAI DSpark drafter, speculators format (block 8), public checkpoint",
+ "speculative_config": {"method": "dspark", "num_speculative_tokens": 7},
+ "drafter": {"repo": "RedHatAI/Qwen3.8-27B-speculator.dspark", "revision": "87ca2fdc67f316f6c1f9ebc7ef7bbb0ad299a4ce",
+             "allow_patterns": ["*.json", "*.safetensors", "*.py"]}
+}

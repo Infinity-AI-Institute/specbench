@@ -1,0 +1,19 @@
+{
+ "name": "dflash2_redhatai",
+ "family": "dflash2",
+ "description": "DFlash2 drafter with 7 draft tokens. Its model card recommends probabilistic drafting at 0.6 times the target temperature; here it runs with the greedy drafting shared by every arm.",
+ "speculative_config": {
+  "method": "dflash",
+  "num_speculative_tokens": 7
+ },
+ "drafter": {
+  "repo": "RedHatAI/Qwen4-35B-A3B-speculator.dflash2",
+  "revision": "49ab9ca915c9e1feb7df30313b1c6b3fb42eba4a",
+  "allow_patterns": [
+   "*.json",
+   "*.safetensors"
+  ]
+ },
+ "code": null,
+ "training": null
+}
